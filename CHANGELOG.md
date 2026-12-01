@@ -4,6 +4,35 @@ Format: newest first. Versions follow semantic versioning for the files you copy
 launcher, tools): a change in a hook's exit codes or an environment variable's meaning is
 a major change.
 
+## 1.1.0 (planned tag; the tag is set at publication)
+
+Added
+- `bin/pr_watch.py`: watch open PRs for a merge conflict, an approval older than the last
+  commit, and a forgotten draft (`docs/CATCHERS.md`).
+- `bin/rule_checklist.py` with `docs/RULES.example.md` and `docs/rule_checklist.example.json`:
+  the rules a diff touches, as a checklist for the reviewer.
+- `bin/review_metrics.py`: score reviews by what happened afterwards (reverts, hotfixes,
+  closed PRs, fix rounds).
+- `bin/feature_map.py`: a gate step in observe mode that lists what vanished from the screens;
+  it needs a render command of your own and says so when it has none.
+- `assets/catch.svg` (light and dark): how a bad PR is caught, layer by layer.
+- `docs/INCIDENTS.md`: six new entries (26 to 31: a silent watcher, collection errors in a
+  mirror, a limit followed by paid usage, an anonymiser gap, a changed sample, a healthcheck on
+  a long operation).
+- `tests/test_catchers.py`: 4 tools, no network.
+
+Changed
+- `assets/loop`, `assets/train`, `assets/watch` show the new watchers in their places.
+- README: contents table, measured numbers with the command and the date, core and Pro table.
+
+Next version
+- An architecture ratchet (a check that the count of layering violations only goes down), a
+  "checks come from main" rule for the gate, and an end-to-end verify step are in the
+  private tree but are not generalised yet.
+
+Unchanged
+- Hooks, launcher, prompts and skills keep their interface; nothing was removed.
+
 ## 1.0.0 (planned tag; the tag is set at publication)
 
 Added

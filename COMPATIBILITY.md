@@ -5,7 +5,7 @@ What was actually run, not what should work.
 | Component | Verified with | How |
 |---|---|---|
 | Claude Code | 2.1.327 | `claude --version` on the machine that ran the tests, 26 November 2026 |
-| Python | 3.12 (CI); 3.10+ expected | the tools use the standard library only |
+| Python | 3.12 (CI); 3.10+ expected | the tools use the standard library only; `X | None` annotations need 3.10 |
 | git | 2.30+ | worktrees and `merge-base --is-ancestor` |
 | `gh` CLI | any recent release | draft PR creation and `gh pr list --json` |
 | OS | Linux (Debian/Ubuntu family) | the launcher uses `setsid`; macOS is untested |
@@ -20,9 +20,18 @@ If a new Claude Code release changes any of these, `tests/test_hooks.py` still p
 it tests the scripts, not the client. After every Claude Code update, run Part A of
 `docs/QUICKSTART.md` and one real worker with a trivial brief before trusting a batch.
 
+## Needs outside of this kit (1.1)
+
+- `bin/pr_watch.py` and `bin/review_metrics.py` call `gh` (`gh pr list`, `gh api`), so they
+  need a token that can read pull requests; they never write.
+- `bin/rule_checklist.py` reads a diff from `git diff`; `bin/feature_map.py` runs a render
+  command that you provide. If the render fails it prints `NOT EXECUTED: <reason>`, which is
+  not a clean result (exit 3 in `enforce` mode); it is only as good as your render.
+
 ## Not verified
 
 - Claude Code versions other than 2.1.327.
+- `bin/feature_map.py` against a real application: the tests use a stub render.
 - Windows and macOS.
 - Part B of the quickstart (a real worker and a real PR) is written from the launcher's code
   and tests; Part A is a recorded run.

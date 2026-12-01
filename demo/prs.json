@@ -1,0 +1,322 @@
+[
+ {
+  "number": 1,
+  "state": "MERGED",
+  "createdAt": "2026-01-01T15:00:00Z",
+  "headRefName": "worker/task-1",
+  "mergedAt": "2026-01-01T23:00:00Z",
+  "closedAt": "2026-01-01T23:00:00Z"
+ },
+ {
+  "number": 2,
+  "state": "MERGED",
+  "createdAt": "2026-01-01T22:00:00Z",
+  "headRefName": "worker/task-2",
+  "mergedAt": "2026-01-02T13:00:00Z",
+  "closedAt": "2026-01-02T13:00:00Z"
+ },
+ {
+  "number": 3,
+  "state": "MERGED",
+  "createdAt": "2026-01-02T05:00:00Z",
+  "headRefName": "worker/task-3",
+  "mergedAt": "2026-01-03T03:00:00Z",
+  "closedAt": "2026-01-03T03:00:00Z"
+ },
+ {
+  "number": 4,
+  "state": "MERGED",
+  "createdAt": "2026-01-02T12:00:00Z",
+  "headRefName": "worker/task-4",
+  "mergedAt": "2026-01-03T17:00:00Z",
+  "closedAt": "2026-01-03T17:00:00Z"
+ },
+ {
+  "number": 5,
+  "state": "CLOSED",
+  "createdAt": "2026-01-02T19:00:00Z",
+  "headRefName": "worker/task-5",
+  "mergedAt": null,
+  "closedAt": "2026-01-03T00:00:00Z"
+ },
+ {
+  "number": 6,
+  "state": "MERGED",
+  "createdAt": "2026-01-03T02:00:00Z",
+  "headRefName": "worker/task-6",
+  "mergedAt": "2026-01-03T15:00:00Z",
+  "closedAt": "2026-01-03T15:00:00Z"
+ },
+ {
+  "number": 7,
+  "state": "MERGED",
+  "createdAt": "2026-01-03T09:00:00Z",
+  "headRefName": "worker/task-7",
+  "mergedAt": "2026-01-04T05:00:00Z",
+  "closedAt": "2026-01-04T05:00:00Z"
+ },
+ {
+  "number": 8,
+  "state": "MERGED",
+  "createdAt": "2026-01-03T16:00:00Z",
+  "headRefName": "human/fix-8",
+  "mergedAt": "2026-01-04T19:00:00Z",
+  "closedAt": "2026-01-04T19:00:00Z"
+ },
+ {
+  "number": 9,
+  "state": "MERGED",
+  "createdAt": "2026-01-03T23:00:00Z",
+  "headRefName": "worker/task-9",
+  "mergedAt": "2026-01-04T03:00:00Z",
+  "closedAt": "2026-01-04T03:00:00Z"
+ },
+ {
+  "number": 10,
+  "state": "OPEN",
+  "createdAt": "2026-01-04T06:00:00Z",
+  "headRefName": "worker/task-10",
+  "mergedAt": null,
+  "closedAt": null
+ },
+ {
+  "number": 11,
+  "state": "MERGED",
+  "createdAt": "2026-01-04T13:00:00Z",
+  "headRefName": "worker/task-11",
+  "mergedAt": "2026-01-05T07:00:00Z",
+  "closedAt": "2026-01-05T07:00:00Z"
+ },
+ {
+  "number": 12,
+  "state": "MERGED",
+  "createdAt": "2026-01-04T20:00:00Z",
+  "headRefName": "worker/task-12",
+  "mergedAt": "2026-01-05T21:00:00Z",
+  "closedAt": "2026-01-05T21:00:00Z"
+ },
+ {
+  "number": 13,
+  "state": "MERGED",
+  "createdAt": "2026-01-05T03:00:00Z",
+  "headRefName": "worker/task-13",
+  "mergedAt": "2026-01-05T05:00:00Z",
+  "closedAt": "2026-01-05T05:00:00Z"
+ },
+ {
+  "number": 14,
+  "state": "MERGED",
+  "createdAt": "2026-01-05T10:00:00Z",
+  "headRefName": "worker/task-14",
+  "mergedAt": "2026-01-05T19:00:00Z",
+  "closedAt": "2026-01-05T19:00:00Z"
+ },
+ {
+  "number": 15,
+  "state": "CLOSED",
+  "createdAt": "2026-01-05T17:00:00Z",
+  "headRefName": "worker/task-15",
+  "mergedAt": null,
+  "closedAt": "2026-01-05T22:00:00Z"
+ },
+ {
+  "number": 16,
+  "state": "MERGED",
+  "createdAt": "2026-01-06T00:00:00Z",
+  "headRefName": "human/fix-16",
+  "mergedAt": "2026-01-06T23:00:00Z",
+  "closedAt": "2026-01-06T23:00:00Z"
+ },
+ {
+  "number": 17,
+  "state": "MERGED",
+  "createdAt": "2026-01-06T07:00:00Z",
+  "headRefName": "worker/task-17",
+  "mergedAt": "2026-01-07T13:00:00Z",
+  "closedAt": "2026-01-07T13:00:00Z"
+ },
+ {
+  "number": 18,
+  "state": "MERGED",
+  "createdAt": "2026-01-06T14:00:00Z",
+  "headRefName": "worker/task-18",
+  "mergedAt": "2026-01-06T21:00:00Z",
+  "closedAt": "2026-01-06T21:00:00Z"
+ },
+ {
+  "number": 19,
+  "state": "MERGED",
+  "createdAt": "2026-01-06T21:00:00Z",
+  "headRefName": "worker/task-19",
+  "mergedAt": "2026-01-07T11:00:00Z",
+  "closedAt": "2026-01-07T11:00:00Z"
+ },
+ {
+  "number": 20,
+  "state": "OPEN",
+  "createdAt": "2026-01-07T04:00:00Z",
+  "headRefName": "worker/task-20",
+  "mergedAt": null,
+  "closedAt": null
+ },
+ {
+  "number": 21,
+  "state": "MERGED",
+  "createdAt": "2026-01-07T11:00:00Z",
+  "headRefName": "worker/task-21",
+  "mergedAt": "2026-01-08T15:00:00Z",
+  "closedAt": "2026-01-08T15:00:00Z"
+ },
+ {
+  "number": 22,
+  "state": "MERGED",
+  "createdAt": "2026-01-07T18:00:00Z",
+  "headRefName": "worker/task-22",
+  "mergedAt": "2026-01-07T23:00:00Z",
+  "closedAt": "2026-01-07T23:00:00Z"
+ },
+ {
+  "number": 23,
+  "state": "MERGED",
+  "createdAt": "2026-01-08T01:00:00Z",
+  "headRefName": "worker/task-23",
+  "mergedAt": "2026-01-08T13:00:00Z",
+  "closedAt": "2026-01-08T13:00:00Z"
+ },
+ {
+  "number": 24,
+  "state": "MERGED",
+  "createdAt": "2026-01-08T08:00:00Z",
+  "headRefName": "human/fix-24",
+  "mergedAt": "2026-01-09T03:00:00Z",
+  "closedAt": "2026-01-09T03:00:00Z"
+ },
+ {
+  "number": 25,
+  "state": "CLOSED",
+  "createdAt": "2026-01-08T15:00:00Z",
+  "headRefName": "worker/task-25",
+  "mergedAt": null,
+  "closedAt": "2026-01-08T20:00:00Z"
+ },
+ {
+  "number": 26,
+  "state": "MERGED",
+  "createdAt": "2026-01-08T22:00:00Z",
+  "headRefName": "worker/task-26",
+  "mergedAt": "2026-01-09T01:00:00Z",
+  "closedAt": "2026-01-09T01:00:00Z"
+ },
+ {
+  "number": 27,
+  "state": "MERGED",
+  "createdAt": "2026-01-09T05:00:00Z",
+  "headRefName": "worker/task-27",
+  "mergedAt": "2026-01-09T15:00:00Z",
+  "closedAt": "2026-01-09T15:00:00Z"
+ },
+ {
+  "number": 28,
+  "state": "MERGED",
+  "createdAt": "2026-01-09T12:00:00Z",
+  "headRefName": "worker/task-28",
+  "mergedAt": "2026-01-10T05:00:00Z",
+  "closedAt": "2026-01-10T05:00:00Z"
+ },
+ {
+  "number": 29,
+  "state": "MERGED",
+  "createdAt": "2026-01-09T19:00:00Z",
+  "headRefName": "worker/task-29",
+  "mergedAt": "2026-01-10T19:00:00Z",
+  "closedAt": "2026-01-10T19:00:00Z"
+ },
+ {
+  "number": 30,
+  "state": "OPEN",
+  "createdAt": "2026-01-10T02:00:00Z",
+  "headRefName": "worker/task-30",
+  "mergedAt": null,
+  "closedAt": null
+ },
+ {
+  "number": 31,
+  "state": "MERGED",
+  "createdAt": "2026-01-10T09:00:00Z",
+  "headRefName": "worker/task-31",
+  "mergedAt": "2026-01-10T17:00:00Z",
+  "closedAt": "2026-01-10T17:00:00Z"
+ },
+ {
+  "number": 32,
+  "state": "MERGED",
+  "createdAt": "2026-01-10T16:00:00Z",
+  "headRefName": "human/fix-32",
+  "mergedAt": "2026-01-11T07:00:00Z",
+  "closedAt": "2026-01-11T07:00:00Z"
+ },
+ {
+  "number": 33,
+  "state": "MERGED",
+  "createdAt": "2026-01-10T23:00:00Z",
+  "headRefName": "worker/task-33",
+  "mergedAt": "2026-01-11T21:00:00Z",
+  "closedAt": "2026-01-11T21:00:00Z"
+ },
+ {
+  "number": 34,
+  "state": "MERGED",
+  "createdAt": "2026-01-11T06:00:00Z",
+  "headRefName": "worker/task-34",
+  "mergedAt": "2026-01-12T11:00:00Z",
+  "closedAt": "2026-01-12T11:00:00Z"
+ },
+ {
+  "number": 35,
+  "state": "CLOSED",
+  "createdAt": "2026-01-11T13:00:00Z",
+  "headRefName": "worker/task-35",
+  "mergedAt": null,
+  "closedAt": "2026-01-11T18:00:00Z"
+ },
+ {
+  "number": 36,
+  "state": "MERGED",
+  "createdAt": "2026-01-11T20:00:00Z",
+  "headRefName": "worker/task-36",
+  "mergedAt": "2026-01-12T09:00:00Z",
+  "closedAt": "2026-01-12T09:00:00Z"
+ },
+ {
+  "number": 37,
+  "state": "MERGED",
+  "createdAt": "2026-01-12T03:00:00Z",
+  "headRefName": "worker/task-37",
+  "mergedAt": "2026-01-12T23:00:00Z",
+  "closedAt": "2026-01-12T23:00:00Z"
+ },
+ {
+  "number": 38,
+  "state": "MERGED",
+  "createdAt": "2026-01-12T10:00:00Z",
+  "headRefName": "worker/task-38",
+  "mergedAt": "2026-01-13T13:00:00Z",
+  "closedAt": "2026-01-13T13:00:00Z"
+ },
+ {
+  "number": 39,
+  "state": "MERGED",
+  "createdAt": "2026-01-12T17:00:00Z",
+  "headRefName": "worker/task-39",
+  "mergedAt": "2026-01-12T21:00:00Z",
+  "closedAt": "2026-01-12T21:00:00Z"
+ },
+ {
+  "number": 40,
+  "state": "OPEN",
+  "createdAt": "2026-01-13T00:00:00Z",
+  "headRefName": "human/fix-40",
+  "mergedAt": null,
+  "closedAt": null
+ }
+]

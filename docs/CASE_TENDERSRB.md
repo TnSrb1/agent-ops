@@ -1,6 +1,6 @@
 # Case: the product this kit was extracted from
 
-One service, built since May 2026 by a coordinator session and headless workers, with a
+One service, [nab.rs](https://nab.rs) (TenderSRB), built since May 2026 by a coordinator session and headless workers, with a
 human owner who decides about money and anything irreversible. This page lists only what was
 measured, how, and what could **not** be measured.
 

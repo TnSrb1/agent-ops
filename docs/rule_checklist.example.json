@@ -1,0 +1,34 @@
+[
+  {
+    "id": "DB-01",
+    "source": "docs/RULES.example.md:3",
+    "quote": "every tenant table needs a row-level policy",
+    "origin": "a table shipped without a policy; one customer saw another's rows",
+    "check": "the new table has the policy AND the enforcement flag, not only the policy",
+    "trigger": {"paths": ["^migrations/"], "added": ["(?i)create\\s+table"]}
+  },
+  {
+    "id": "DEP-01",
+    "source": "docs/RULES.example.md:4",
+    "quote": "a dependency gets an upper bound",
+    "origin": "an unpinned minor release broke every PR's CI in one night",
+    "check": "the new or changed dependency has an upper bound on the major or minor",
+    "trigger": {"paths": ["(^|/)(pyproject\\.toml|requirements.*\\.txt)$"]}
+  },
+  {
+    "id": "UI-01",
+    "source": "docs/RULES.example.md:5",
+    "quote": "no inline event handlers",
+    "origin": "a handler written inline was silently dead under the content security policy",
+    "check": "the added markup has no onclick/onsubmit attributes",
+    "trigger": {"paths": ["\\.html$"], "added": ["\\son(click|submit|change)="]}
+  },
+  {
+    "id": "PROC-01",
+    "source": "docs/RULES.example.md:6",
+    "quote": "a test run is never piped into a commit",
+    "origin": "a commit went out over red tests: the pipe took the exit code of `tail`",
+    "check": "reviewer: the evidence shows an unpiped test run",
+    "trigger": null
+  }
+]

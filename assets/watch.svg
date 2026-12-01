@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 330" width="990" height="330" role="img" aria-labelledby="watch-t watch-d">
 <title id="watch-t">The release watch</title>
-<desc id="watch-d">Four steps: roll out, watch for ten minutes, decide against thresholds, keep the release. A crossed threshold takes a dashed path to an automatic rollback of the previous release. An unreadable probe is skipped and never causes a rollback.</desc>
+<desc id="watch-d">Four steps: roll out, watch for ten minutes, decide against thresholds, keep the release. A crossed threshold takes a dashed path to an automatic rollback of the previous release. An unreadable probe is skipped and never causes a rollback. Afterwards review_metrics counts reverts and hotfixes against each review.</desc>
 <defs><marker id="watch-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3760"/></marker><marker id="watch-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c07f1a"/></marker></defs>
 <rect width="990" height="330" fill="#fbfaf6"/>
-<text x="495" y="40" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f3760" text-anchor="middle">production is the last check: watch the release, roll back by rule</text>
+<text x="495" y="40" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f3760" text-anchor="middle">production is the last check: watch the release, roll back by rule, score the review later</text>
 <rect x="20" y="96" width="215" height="84" rx="10" fill="#ffffff" stroke="#1f3760" stroke-width="2"/>
 <circle cx="40" cy="118" r="11" fill="#c07f1a"/>
 <text x="40" y="123" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#262625" text-anchor="middle">1</text>

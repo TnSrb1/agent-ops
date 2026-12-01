@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 360" width="970" height="360" role="img" aria-labelledby="loop-t loop-d">
 <title id="loop-t">The coordinator loop</title>
-<desc id="loop-d">Seven steps: brief, worker, gate, review, merge, prod check, handover; the handover feeds the next brief.</desc>
+<desc id="loop-d">Seven steps: brief, worker, gate, review with a rule checklist and a feature map, merge watched by pr_watch, prod check with release watch and review metrics, handover; the handover feeds the next brief.</desc>
 <defs><marker id="loop-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f3760"/></marker></defs>
 <rect width="970" height="360" fill="#fbfaf6"/>
 <path d="M240 112 H270" fill="none" stroke="#1f3760" stroke-width="2" marker-end="url(#loop-ah)"/>
@@ -33,20 +33,20 @@
 <circle cx="752" cy="94" r="12" fill="#c07f1a"/>
 <text x="752" y="99" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#262625" text-anchor="middle">4</text>
 <text x="774" y="99" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f3760">Review</text>
-<text x="746" y="123" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">re-run the evidence, 2-pass diff</text>
-<text x="746" y="141" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">test expectations vs facts</text>
+<text x="746" y="123" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">rule checklist, feature map</text>
+<text x="746" y="141" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">3 reviewers, evidence re-run</text>
 <rect x="40" y="230" width="200" height="84" rx="10" fill="#ffffff" stroke="#1f3760" stroke-width="2" stroke-dasharray="6 4"/>
 <circle cx="62" cy="254" r="12" fill="#c07f1a"/>
 <text x="62" y="259" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#262625" text-anchor="middle">5</text>
 <text x="84" y="259" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f3760">Merge</text>
-<text x="56" y="283" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">coordinator merges; the owner</text>
-<text x="56" y="301" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">merges high-risk paths</text>
+<text x="56" y="283" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">train merges; pr_watch flags</text>
+<text x="56" y="301" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">stale approvals, old drafts</text>
 <rect x="270" y="230" width="200" height="84" rx="10" fill="#ffffff" stroke="#1f3760" stroke-width="2"/>
 <circle cx="292" cy="254" r="12" fill="#c07f1a"/>
 <text x="292" y="259" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#262625" text-anchor="middle">6</text>
 <text x="314" y="259" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f3760">Prod check</text>
-<text x="286" y="283" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">roll out, then look at the</text>
-<text x="286" y="301" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">live system, not the exit code</text>
+<text x="286" y="283" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">release watch rolls back;</text>
+<text x="286" y="301" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#4a5a78">review_metrics scores later</text>
 <rect x="500" y="230" width="200" height="84" rx="10" fill="#ffffff" stroke="#1f3760" stroke-width="2"/>
 <circle cx="522" cy="254" r="12" fill="#c07f1a"/>
 <text x="522" y="259" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#262625" text-anchor="middle">7</text>

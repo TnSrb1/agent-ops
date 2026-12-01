@@ -5,7 +5,7 @@ was seen), **Cause** (what it really was), **Rule** (what changed), **Check** (w
 catches it without anyone remembering). Entries are anonymised: no product names, no
 addresses, no people. Numbers are the ones recorded at the time.
 
-Entries 1 to 6 and 25 are new in 1.0; 7 to 24 are the list the README carried before.
+Entries 1 to 6 and 25 are new in 1.0; 7 to 24 are the list the README carried before; 26 to 31 are new in 1.1.
 
 ## Roll-out and production
 
@@ -171,3 +171,53 @@ Entries 1 to 6 and 25 are new in 1.0; 7 to 24 are the list the README carried be
   alert storm.
 - **Rule / check:** a drop is a state file newer than the approval; only a fresh approval
   clears it.
+
+## Watchers and measurement (1.1)
+
+### 26. A watchdog that never says "alive" looks the same as a dead one
+- **Symptom:** for days nobody saw an alert and everyone read it as "all quiet"; the
+  watcher's timer had been disabled by a machine update.
+- **Cause:** the watcher only spoke when it found something. Silence meant both "nothing to
+  report" and "not running".
+- **Rule / check:** every watcher writes a heartbeat line on each pass, and a second, simpler
+  check alerts when the heartbeat is older than two periods.
+
+### 27. The public snapshot could not see collection errors in the tests
+- **Symptom:** a test file that failed to import was not seen in the public mirror, and the
+  scan reported it clean.
+- **Cause:** the mirror's only guard was a scan of the exported files; test collection was
+  never run on the exported tree, so an import that worked only with a private module passed.
+- **Rule / check:** the export step runs `pytest --collect-only` on the snapshot and fails on
+  any collection error; a guard that scans a part of the output is a blind spot for the rest.
+
+### 28. A worker that hit its plan limit kept going on pay-per-use
+- **Symptom:** a run reported "limit reached", the next brief started anyway, and the
+  usage went to a pay-per-use path instead of the flat plan.
+- **Cause:** the launcher fell back to the metered path when the subscription refused the
+  call, and nothing marked that as a different, paid mode.
+- **Rule / check:** a limit message stops the queue; continuing on a metered path needs the
+  owner's word, and the launcher refuses to start with an API key in its environment.
+
+### 29. The anonymiser missed the second name and the feminine forms
+- **Symptom:** a published text had the owner's name removed in one sentence and present, in
+  a declined form, two paragraphs later.
+- **Cause:** the scrub list held one spelling of one name. Inflected forms and the second
+  person mentioned in the same file were not in it.
+- **Rule / check:** the scan uses stems with an inflection tail, covers every person named in
+  the source tree, and the check is run on the output, not on the list.
+
+### 30. Changing the sample broke the week-over-week comparison
+- **Symptom:** a metric dropped sharply in one week and a fix was started, but nothing had
+  been broken.
+- **Cause:** the query that selects what is counted was changed in the middle of the period
+  (a filter was added). The two weeks were computed over different populations.
+- **Rule / check:** a metric records its selection predicate next to its value; a change of
+  the predicate starts a new series, and the old one is not compared with it.
+
+### 31. A healthcheck went red during a normal long operation
+- **Symptom:** the roll-out was rolled back by its own watch while a planned data migration
+  was running; the service was fine, only slow to answer.
+- **Cause:** the probe used a fixed timeout and read "no answer" as "down". The long step
+  held a lock that the probe's query waited on.
+- **Rule / check:** a probe that times out is "unreadable" and is skipped, never counted as a
+  failure; an operation known to be long announces itself and the watch waits for its marker.
