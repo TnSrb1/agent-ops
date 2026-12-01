@@ -1,0 +1,14 @@
+/* try.html only: the live terminal. Loaded by that page alone, so the other pages do not get heavier. */
+.try-list { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .6rem; }
+.try-list li { display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; max-width: none; }
+.try-list .btn { min-height: 2.75rem; text-align: left; }
+.try-list li > span { flex: 1 1 14rem; max-width: 34rem; }
+.try-warn { border-left: 4px solid var(--bad); padding: .5rem .9rem; background: var(--card); }
+#try-status { min-height: 1.6rem; margin: .25rem 0; }
+#try-bar { width: 100%; max-width: 30rem; height: 1rem; }
+#try-term { background: #0d1117; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; min-height: 14rem; overflow: hidden; }
+#try-term:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+#try-term .xterm { height: 100%; }
+#try-rec-pre { max-height: 32rem; overflow: auto; white-space: pre; }
+#try-rec > summary { cursor: pointer; min-height: 2.5rem; display: flex; align-items: center; font-weight: 600; }
+.btn[hidden], progress[hidden] { display: none; }
