@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Alert on the lower bound of a rate, not on the raw rate.
 
-"share of failures > 20 %" fires on 1 failure out of 3 (33 %) — a single unlucky event on a
+"share of failures > 20 %" fires on 1 failure out of 3 (33 %), a single unlucky event on a
 tiny sample. The Wilson score interval answers a different question: "even on the optimistic side of the
 noise, is the rate above the threshold?" Alert only when the LOWER bound is above it.
 

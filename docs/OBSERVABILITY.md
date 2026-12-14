@@ -66,7 +66,7 @@ day, find out why" is a task with a number in it.
 
 "Alert when more than 20 % of items fail" fires on one failure out of three (33 %): a single
 unlucky event on a tiny sample pages a person. On 1 of 3 the lower bound is 6 %, below the
-threshold — no alert; on 12 of 30 (40 %) it is 25 % — alert. The bound never exceeds the raw
+threshold: no alert; on 12 of 30 (40 %) it is 25 %: alert. The bound never exceeds the raw
 rate, so it does not make a large sample more sensitive; it only stops small samples from
 crying wolf.
 

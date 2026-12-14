@@ -15,7 +15,7 @@ that rule was broken anyway. Each line is one incident.
 
 ## Runs and processes
 
-- **Liveness takes two measurements:** process present AND output growing. Take time from one
+- **Liveness takes two measurements:** process present AND the transcript growing (the log of a live `claude -p` stays empty until the end). Take time from one
   clock in UTC; file listings and `uptime` may use another time zone.
 - **A substring search finds itself** and the text of files that mention the pattern. Match
   the exact process or the exact line.

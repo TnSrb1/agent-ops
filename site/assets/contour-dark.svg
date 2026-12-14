@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="contour-dark-title contour-dark-desc">
+<title id="contour-dark-title">From the owner's word to a watched release</title>
+<desc id="contour-dark-desc">Nine steps: an approved queue entry, a dispatcher that picks by slots, priority and condition, a worker that opens a draft PR, review, approval bound to one commit, the merge train, deploy and a watch window.</desc>
+<defs><marker id="contour-dark-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#cbd5e1"/></marker><marker id="contour-dark-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e0a040"/></marker></defs>
+<rect width="960" height="500" fill="#0f172a"/>
+<text x="32" y="44" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#f1f5f9">From one approved word to a watched release</text>
+<path d="M280 120 L356 120" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<path d="M604 120 L680 120" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<path d="M804 156 L804 212" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<path d="M680 248 L604 248" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<path d="M356 248 L280 248" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<path d="M156 284 L156 340" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<path d="M280 376 L356 376" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<path d="M604 376 L680 376" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#contour-dark-ah)"/>
+<rect x="32" y="84" width="248" height="72" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">1 · Owner word</text>
+<text x="48" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">a short approval in chat</text>
+<rect x="356" y="84" width="248" height="72" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="372" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">2 · q add --approved</text>
+<text x="372" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">no approval text, no entry</text>
+<rect x="680" y="84" width="248" height="72" rx="6" fill="#172a49" stroke="#e0a040" stroke-width="1.25"/>
+<text x="696" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">3 · Dispatcher</text>
+<text x="696" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">slots, priority, after: condition</text>
+<rect x="680" y="212" width="248" height="72" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="696" y="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">4 · Worker</text>
+<text x="696" y="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">own worktree, headless run</text>
+<rect x="356" y="212" width="248" height="72" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="372" y="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">5 · Draft PR + review</text>
+<text x="372" y="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">hooks hold the hand-back</text>
+<rect x="32" y="212" width="248" height="72" rx="6" fill="#172a49" stroke="#e0a040" stroke-width="1.25"/>
+<text x="48" y="240" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">6 · Approve on a sha</text>
+<text x="48" y="260" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">approval binds to one commit</text>
+<rect x="32" y="340" width="248" height="72" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="368" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">7 · Merge train</text>
+<text x="48" y="388" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">one gate for the batch</text>
+<rect x="356" y="340" width="248" height="72" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="372" y="368" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">8 · Deploy</text>
+<text x="372" y="388" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">roll-out of the merged main</text>
+<rect x="680" y="340" width="248" height="72" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="696" y="368" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">9 · Watch</text>
+<text x="696" y="388" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">ten minutes, rollback by rule</text>
+<text x="32" y="472" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">A task whose after: condition is not met is skipped, and the dispatcher takes the next one.</text>
+</svg>

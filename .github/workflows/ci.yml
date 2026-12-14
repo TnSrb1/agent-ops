@@ -21,13 +21,18 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Shell syntax
-        run: bash -n bin/run_worker.sh
+        run: bash -n bin/run_worker.sh && bash -n bin/dispatcher.sh
       - name: Tests
         run: python -m pytest -q tests
       - name: Hygiene (no non-English text, no addresses, no internal names)
         run: |
           fail=0
-          if grep -rInP '[\x{0400}-\x{04FF}]' --exclude-dir=.git .; then fail=1; fi
-          if grep -rInP '(?<![\w.])(\d{1,3}\.){3}\d{1,3}(?![\w.])' --exclude-dir=.git .; then fail=1; fi
+          # site/index.html carries the Russian summary block on purpose (UTF-8): the only exception,
+          # and only inside the block (from <h2 id="ru"> to its closing </div>), not the whole file.
+          if grep -rInP '[\x{0400}-\x{04FF}]' --exclude-dir=.git . | grep -v '^\./site/index\.html:'; then fail=1; fi
+          if awk '/<h2 id="ru"/{r=1} !r{print FNR": "$0} r&&/^<\/div>/{r=0}' site/index.html | grep -P '[\x{0400}-\x{04FF}]'; then fail=1; fi
+          # site/vendor holds third-party files byte for byte; their addresses are not ours to edit.
+          # Only ./site/vendor/ is skipped, not any directory that happens to be called vendor.
+          if grep -rInP '(?<![\w.])(\d{1,3}\.){3}\d{1,3}(?![\w.])' --exclude-dir=.git . | grep -v '^\./site/vendor/'; then fail=1; fi
           if grep -rIn '/hom[e]/' --exclude-dir=.git .; then fail=1; fi
           exit $fail

@@ -12,7 +12,7 @@ decides about money and about anything irreversible.
 
 **For whom:** one person or a small team who wants an AI coding agent to ship pull requests
 without being believed on its word. **Not for:** a team that wants a hosted platform or a
-scheduler.
+supervisor that starts paid runs on its own.
 
 This is working tooling, not a framework. Everything here is a shell script, a hook or a
 markdown file you can read in a few minutes.
@@ -60,6 +60,7 @@ The full set-up, with expected output, is under "Quick start" below and in `docs
 | Path | What it is |
 |---|---|
 | `bin/run_worker.sh` | One-command launcher: validates the brief, makes a worktree, pushes the brief, starts `claude -p` detached with the API key unset, checks liveness. `DRY=1` validates only. |
+| `bin/run_queue.py` + `bin/dispatcher.sh` | One queue of runs. A row enters only with `--approved "who agreed, where"`; the dispatcher starts the next row by priority when a slot is free, skips a slug that already runs or has a merged PR, and pauses itself on a usage limit or a start it cannot confirm. Only the cheap model is accepted unless you list others in `AGENT_OPS_MODELS`. `run_queue.py ls` shows what is next and why the rest wait. Linux only. |
 | `hooks/guard_bash.py` | PreToolUse guard: blocks merge, "ready", non-draft PRs, pushes to protected branches, force-push, a test run piped into a commit, and commits that skip hooks with the no-verify flag. |
 | `hooks/stop_gate.py` | Stop hook: the run cannot end until the tree is clean, the gate passes on HEAD, HEAD is pushed and a draft PR exists. |
 | `hooks/settings.example.json` | How to wire both into Claude Code settings. |
@@ -83,9 +84,12 @@ The full set-up, with expected output, is under "Quick start" below and in `docs
 | `docs/QUICKSTART.md` | A clean machine to a first accepted PR, about 15 minutes. |
 | `docs/ACCEPTANCE.md` | How a PR is accepted: evidence, three reviewers, verdict as data. |
 | `docs/RELEASE_WATCH.md`, `docs/OBSERVABILITY.md` | Production as a check after merge; what to alert on. |
-| `docs/INCIDENTS.md` | 31 anonymised incidents: symptom, cause, rule, check. |
+| `docs/INCIDENTS.md` | 33 anonymised incidents: symptom, cause, rule, check. |
 | `docs/CASE_TENDERSRB.md` | Measured numbers from the product this came from, with the method. |
 | `docs/ARCHITECTURE.md` | The map and the invariants. |
+| `docs/TASK_LIFECYCLE.md` | The states of one task, from the owner's word to the watch, with the code that enforces each step. |
+| `docs/COST_AND_SPEND.md` | How money is not spent by accident: a plan-limit message at launch is a failure, the expensive model needs a flag, the API key is not in the worker's environment, load is not spend. |
+| `docs/COMPARISON.md` | How this differs from general agent frameworks, by mechanism. |
 | `docs/COORDINATOR_LOOP.md` | Essay: how a coordinator ships code with a headless worker. |
 | `docs/VERIFYING_AI_PRS.md` | Essay: how to verify a PR written by an AI. |
 | `docs/MEMORY_LAYERS.md` | When an observation may become a rule. |
@@ -94,7 +98,7 @@ The full set-up, with expected output, is under "Quick start" below and in `docs
 | `docs/SHARED_MACHINE.md` | Several agents on one small machine: FIFO gate lock, slot limit, janitor, flaky tests with reasons. |
 | `assets/` | The loop, the merge train, the release watch and "how a bad PR is caught" as SVG, light and dark. |
 | `tests/` | Tests for the hooks, the launcher and the tools; no network. |
-| `site/` | The static project site (product page, process map, Pro page): plain HTML, CSS and JS, no build, no external requests. Published from the `/docs` folder with GitHub Pages. |
+| `site/` | The static project site (product page, process map, Pro page): plain HTML, CSS and JS, no build, no external requests. Published to GitHub Pages from the `gh-pages` branch. |
 
 ## In numbers
 
@@ -108,7 +112,7 @@ python3 bin/pr_stats.py prs.json --prefix claude/
 
 | What | Published | Measured by `pr_stats.py` on 30 November 2026 |
 |---|---|---|
-| Worker PRs merged | 1,000+ | 1,064 (8 May to 29 November, 206 days) |
+| Worker PRs merged | 1,200+ (counter as of December 2026) | 1,064 (8 May to 29 November, 206 days) |
 | Closed without merge | 30+ | 33 |
 | Open to merge, median | about 1 hour | 1.4 h |
 | Open to merge, 90th percentile | about 1 day | 26.4 h |
@@ -137,11 +141,45 @@ Each line is an incident from `docs/INCIDENTS.md`, with the check that now catch
 |---|---|
 | a watcher that says "alive" | a disabled timer looked like a quiet week (#26) |
 | collection run on the public snapshot | a test that did not import passed the scan (#27) |
-| a stop on a plan limit | the next run went to pay-per-use (#28) |
+| a launch check on the plan-limit message | a run went on past the limit on paid extra usage (#28) |
 | a metric that records its selection | a changed filter looked like a one-third drop (#30) |
 | a probe that can say "unreadable" | a planned long operation was rolled back as an outage (#31) |
 | a gate stamped per HEAD | "GATE PASS" with an unformatted file in the PR (#7) |
 | the merged batch gated, not each PR | two green branches, one red `main` (#16) |
+
+## Lifecycle
+
+One task passes the same states every time, and each step has an owner and a mechanism:
+
+1. The owner says so. Nothing paid starts without a person's word.
+2. A value verdict, then a brief that points at the preamble (`skills/check-value`).
+3. Queued, then launched, skipped or failed (`bin/run_queue.py`, `bin/dispatcher.sh`).
+4. A worker run in its own worktree, behind the guard (`bin/run_worker.sh`, `hooks/guard_bash.py`).
+5. A draft PR, only after the stop hook sees a clean tree and a pass on this HEAD.
+6. Three independent reviews and your own re-run of the evidence.
+7. Approved on one commit; a later push by the worker makes the approval stale.
+8. The merge train (described, not shipped) gates the merged batch; then roll-out and a watched window with rollback.
+
+The path of one task, from the owner's word to a watched release. Described, not shipped: the merge train and the roll-out. Shipped: the queue, the dispatcher, the launcher, the two hooks and the release watch.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contour-dark.svg">
+  <img alt="From an approved queue entry through the dispatcher, worker, draft PR, review, approval on a sha, merge train, deploy and watch" src="assets/contour.svg">
+</picture>
+
+The full walk-through, with the code behind each step: `docs/TASK_LIFECYCLE.md`.
+
+## Spend controls
+
+The kit puts a human word, or a refusal, between a run and the bill:
+
+- the launcher unsets `ANTHROPIC_API_KEY`, so a run does not bill an API key; paid extra usage is an account setting the kit cannot see;
+- a plan-limit message seen at launch is reported as a failure, and the queue pauses on it until a human resumes;
+- any model other than the cheap default needs `ALLOW_EXPENSIVE=1`, set by the person who agreed;
+- the stop hook caps its blocks per session, so a stuck run is not an endless paid loop;
+- machine load (locks, slots) and spend (plan, tokens) are different things and are limited by different means.
+
+Details: `docs/COST_AND_SPEND.md`. How this differs from general agent frameworks: `docs/COMPARISON.md`.
 
 ## Core and Pro
 
@@ -158,8 +196,8 @@ What Pro is and how to ask: `site/pro.html` (no prices here).
 
 ## What went wrong
 
-The rules here are scars: 31 incidents, each with symptom, cause, rule and the check that now
-catches it, in `docs/INCIDENTS.md`. Three that explain the design:
+The rules here are scars: 33 incidents, each with symptom, cause, rule and the check that now
+catches it (#32 is still checked by hand), in `docs/INCIDENTS.md`. Three that explain the design:
 
 - A report said "GATE PASS" and an unformatted file was in the PR. The gate had run before the
   last commit. Now the stop hook stamps PASS per HEAD.
@@ -176,9 +214,11 @@ catches it, in `docs/INCIDENTS.md`. Three that explain the design:
   full gate); point it at your own fast check if you have one.
 - **The merge train is described, not shipped.** Its scripts are tied to one host; the design,
   the decisions and the incidents behind them are in `docs/MERGE_TRAIN.md`.
-- **No supervisor.** There is no scheduler, no run database, no automatic relaunch. A
-  supervisor that launches paid runs by itself would break the rule that spend needs a human
-  word, so launching stays a command someone types.
+- **The queue is not a supervisor.** `bin/dispatcher.sh` starts only rows someone added with
+  `--approved`, never relaunches a failed or finished run and never picks a model. A usage limit,
+  or a start it cannot confirm, pauses it until a human resumes. The launcher checks once, after
+  `LIVENESS_WAIT` (60 s), so a limit that arrives later is not seen. There is no run database
+  beyond one tab-separated file.
 - **The guard is a regex, not a sandbox.** It catches honest mistakes. It does not stop a worker
   that deliberately builds a command around it. Run workers under a low-privilege account with
   a token that cannot merge.
@@ -216,14 +256,28 @@ when more than one worker opens PRs, `docs/SHARED_MACHINE.md` if they share a ho
 `docs/MEMORY_LAYERS.md` and `docs/COORDINATOR_SESSION.md` if your agents keep notes between
 sessions.
 
+The queue that lets one heavy gate run at a time on a shared host. Described, not shipped: the gate lock and its tickets.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/gate-ticket-dark.svg">
+  <img alt="The gate queue: a ticket per waiting gate, the first live ticket takes the flock, a killed waiter is swept, a gate whose owner is dead leaves the queue" src="assets/gate-ticket.svg">
+</picture>
+
+The handover between sessions. Described, not shipped: the session-start hook, the context guard and the live handover file; `hooks/` holds only the guard and the stop gate.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/handover-dark.svg">
+  <img alt="Handover: session start facts, work, context guard at 72 percent, live handover file, move into the repository when the queue is empty" src="assets/handover.svg">
+</picture>
+
 ## Project files
 
 `CHANGELOG.md`, `COMPATIBILITY.md` (what was verified, and on which version), `SECURITY.md`,
-`CONTRIBUTING.md`. Planned tags: `v1.0.0`, then `v1.1.0` (`CHANGELOG.md`).
+`CONTRIBUTING.md`. Versions and what changed in each: `CHANGELOG.md`.
 
 ## Pro edition
 
-Pro edition and implementation help: link to follow.
+Pro edition and implementation help: [pro.html](https://tnsrb1.github.io/agent-ops/pro.html).
 
 ## License
 

@@ -33,7 +33,7 @@
 <a class="btn alt" href="try.html">Try it in your browser</a>
 <a class="btn alt" href="pro.html">Pro edition</a>
 </div>
-<p class="muted">Extracted from the way the service at <a href="https://nab.rs/">nab.rs</a> was built. Measured on 26 November 2026: 999 worker PRs merged since 8 May, median 1.2 hours from open to merge. The numbers and their gaps are in <a href="https://github.com/TnSrb1/agent-ops/blob/main/docs/CASE_TENDERSRB.md">the case document</a>.</p>
+<p class="muted">Extracted from the way the service at <a href="https://nab.rs/">nab.rs</a> was built. 1,200+ worker PRs merged since 8 May 2026 (counter rounded down, as of 7 December 2026); median 1.2 hours from open to merge, measured on 26 November 2026. The numbers and their gaps are in <a href="https://github.com/TnSrb1/agent-ops/blob/main/docs/CASE_TENDERSRB.md">the case document</a>.</p>
 
 <h2 id="map">The loop, stage by stage</h2>
 <p>Eleven stages. Each exists because something went wrong without it. The panel names the file in the repo, the incident, and the measured figure from the service where one exists; where nothing was measured it says so.</p>
@@ -45,7 +45,7 @@
 </div>
 </div>
 <noscript>
-<p class="fig"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/loop-dark.svg"><img src="assets/loop.svg" width="360" height="726" alt="The loop: brief, worker, draft PR, review x3, rules checklist, feature map, gate, merge train, roll-out, watch, handover; the handover feeds the next brief."></picture></p>
+<p class="fig"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/process-dark.svg"><img src="assets/process.svg" width="360" height="726" alt="The loop: brief, worker, draft PR, review x3, rules checklist, feature map, gate, merge train, roll-out, watch, handover; the handover feeds the next brief."></picture></p>
 </noscript>
 <details class="stagelist-wrap" open>
 <summary>All stages as text</summary>
@@ -53,8 +53,17 @@
 </details>
 <p><a href="map.html">Open the map full width, with the merge train animation</a>.</p>
 
+<h2 id="diagrams">Three smaller diagrams</h2>
+<p>The path of one task from the owner's word to a watched release; the queue that lets one heavy gate run at a time; the handover between sessions.</p>
+<p>The path of one task, from the owner's word to a watched release. Described, not shipped: the merge train and the roll-out. Shipped: the queue, the dispatcher, the launcher, the two hooks and the release watch.</p>
+<p class="fig"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contour-dark.svg"><img src="assets/contour.svg" alt="From an approved queue entry through the dispatcher, worker, draft PR, review, approval on a sha, merge train, deploy and watch"></picture></p>
+<p>The queue that lets one heavy gate run at a time on a shared host. Described, not shipped: the gate lock and its tickets.</p>
+<p class="fig"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/gate-ticket-dark.svg"><img src="assets/gate-ticket.svg" alt="The gate queue: a ticket per waiting gate, the first live ticket takes the flock, a killed waiter is swept, a gate whose owner is dead leaves the queue"></picture></p>
+<p>The handover between sessions. Described, not shipped: the session-start hook, the context guard and the live handover file; hooks/ holds only the guard and the stop gate.</p>
+<p class="fig"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/handover-dark.svg"><img src="assets/handover.svg" alt="Handover: session start facts, work, context guard at 72 percent, live handover file, move into the repository when the queue is empty"></picture></p>
+
 <h2 id="breaks">What breaks without it</h2>
-<p>Seven of the 25 recorded incidents, each with the check that now catches it. The full list, with symptom, cause, rule and check: <a href="https://github.com/TnSrb1/agent-ops/blob/main/docs/INCIDENTS.md">INCIDENTS.md</a>.</p>
+<p>Seven of the 33 recorded incidents, each with the check that now catches it. The full list, with symptom, cause, rule and check: <a href="https://github.com/TnSrb1/agent-ops/blob/main/docs/INCIDENTS.md">INCIDENTS.md</a>.</p>
 <ul>
 <li><strong>A report said GATE PASS and an unformatted file was in the PR.</strong> The gate had run before the last commit. The stop hook now stamps PASS per HEAD.</li>
 <li><strong>A commit landed on top of red tests.</strong> <code>pytest | tail &amp;&amp; git commit</code> takes its exit code from <code>tail</code>. The guard blocks the pattern.</li>
@@ -73,7 +82,7 @@
 <li>Brief preamble and task template</li>
 <li>Six skills in a lighter form</li>
 <li>Release watch, loop-lag watchdog, lower-bound alert, PR stats</li>
-<li>25 incidents, plus the acceptance and merge-train write-ups</li>
+<li>33 incidents, plus the acceptance and merge-train write-ups</li>
 <li>Tests for the hooks and the launcher; no network</li>
 </ul>
 <p><a href="https://github.com/TnSrb1/agent-ops">Get the core</a></p></div>
@@ -87,7 +96,7 @@
 </ul>
 <p><a href="pro.html">See the tiers</a></p></div>
 </div>
-<p class="muted">Not in either: a scheduler, a supervisor, a hosted service. The core does not ship the quick check; the stop hook runs your own command. The README lists all limits.</p>
+<p class="muted">Not in either: a supervisor that decides what to run, a hosted service. The core queue only starts runs you approved. The core does not ship the quick check; the stop hook runs your own command. The README lists all limits.</p>
 
 <h2 id="quickstart">Quick start</h2>
 <p>This part needs no network and no paid run, and proves the guards work. The whole walk, with a real worker run, takes about 15 minutes: <a href="https://github.com/TnSrb1/agent-ops/blob/main/docs/QUICKSTART.md">QUICKSTART.md</a>.</p>
@@ -112,11 +121,11 @@ DRY=1 bin/run_worker.sh my-task cheap path/to/brief.md</code></pre>
 <li><a href="https://github.com/TnSrb1/agent-ops/blob/main/docs/CASE_TENDERSRB.md">CASE_TENDERSRB.md</a>: measured numbers and what could not be measured</li>
 </ul>
 
-<h2 id="ru" lang="ru">&#1050;&#1088;&#1072;&#1090;&#1082;&#1086; &#1087;&#1086;-&#1088;&#1091;&#1089;&#1089;&#1082;&#1080;</h2>
+<h2 id="ru" lang="ru">Кратко по-русски</h2>
 <div class="ru" lang="ru">
-<p><strong>&#1063;&#1090;&#1086; &#1101;&#1090;&#1086;.</strong> &#1053;&#1072;&#1073;&#1086;&#1088; &#1080;&#1085;&#1089;&#1090;&#1088;&#1091;&#1084;&#1077;&#1085;&#1090;&#1086;&#1074; &#1080; &#1087;&#1088;&#1072;&#1074;&#1080;&#1083; &#1076;&#1083;&#1103; &#1088;&#1072;&#1073;&#1086;&#1090;&#1099; &#1089; &#1048;&#1048;-&#1072;&#1075;&#1077;&#1085;&#1090;&#1086;&#1084;, &#1082;&#1086;&#1090;&#1086;&#1088;&#1099;&#1081; &#1087;&#1080;&#1096;&#1077;&#1090; &#1082;&#1086;&#1076;: &#1082;&#1086;&#1086;&#1088;&#1076;&#1080;&#1085;&#1072;&#1090;&#1086;&#1088; &#1089;&#1090;&#1072;&#1074;&#1080;&#1090; &#1079;&#1072;&#1076;&#1072;&#1095;&#1091; &#1073;&#1077;&#1079;&#1075;&#1086;&#1083;&#1086;&#1074;&#1086;&#1084;&#1091; &#1074;&#1086;&#1088;&#1082;&#1077;&#1088;&#1091; &#1080; &#1085;&#1077; &#1074;&#1077;&#1088;&#1080;&#1090; &#1077;&#1075;&#1086; &#1086;&#1090;&#1095;&#1105;&#1090;&#1091;, &#1087;&#1086;&#1082;&#1072; &#1089;&#1072;&#1084; &#1085;&#1077; &#1087;&#1077;&#1088;&#1077;&#1087;&#1088;&#1086;&#1074;&#1077;&#1088;&#1080;&#1083;. &#1042;&#1086;&#1088;&#1082;&#1077;&#1088; &#1088;&#1072;&#1073;&#1086;&#1090;&#1072;&#1077;&#1090; &#1074; &#1089;&#1074;&#1086;&#1077;&#1081; &#1074;&#1077;&#1090;&#1082;&#1077; &#1087;&#1086;&#1076; &#1093;&#1091;&#1082;&#1072;&#1084;&#1080; &#1080; &#1086;&#1073;&#1103;&#1079;&#1072;&#1085; &#1074;&#1077;&#1088;&#1085;&#1091;&#1090;&#1100; &#1079;&#1072;&#1087;&#1091;&#1096;&#1077;&#1085;&#1085;&#1091;&#1102; &#1074;&#1077;&#1090;&#1082;&#1091; &#1080; &#1095;&#1077;&#1088;&#1085;&#1086;&#1074;&#1080;&#1082; PR; &#1086;&#1076;&#1086;&#1073;&#1088;&#1077;&#1085;&#1085;&#1099;&#1077; PR &#1087;&#1088;&#1086;&#1093;&#1086;&#1076;&#1103;&#1090; &#1086;&#1076;&#1080;&#1085; &#1086;&#1073;&#1097;&#1080;&#1081; gate, &#1090;&#1072;&#1082; &#1095;&#1090;&#1086; main &#1074;&#1089;&#1077;&#1075;&#1076;&#1072; &#1088;&#1072;&#1074;&#1077;&#1085; &#1087;&#1088;&#1086;&#1090;&#1077;&#1089;&#1090;&#1080;&#1088;&#1086;&#1074;&#1072;&#1085;&#1085;&#1086;&#1084;&#1091; &#1076;&#1077;&#1088;&#1077;&#1074;&#1091;.</p>
-<p><strong>&#1062;&#1080;&#1092;&#1088;&#1099;.</strong> 999 PR &#1074;&#1086;&#1088;&#1082;&#1077;&#1088;&#1086;&#1074; &#1089;&#1084;&#1077;&#1088;&#1078;&#1077;&#1085;&#1086; &#1089; 8 &#1084;&#1072;&#1103; &#1087;&#1086; 26 &#1085;&#1086;&#1103;&#1073;&#1088;&#1103; 2026, &#1084;&#1077;&#1076;&#1080;&#1072;&#1085;&#1072; &#1086;&#1090; &#1086;&#1090;&#1082;&#1088;&#1099;&#1090;&#1080;&#1103; &#1076;&#1086; &#1084;&#1105;&#1088;&#1078;&#1072; 1,2 &#1095;&#1072;&#1089;&#1072;. &#1052;&#1077;&#1090;&#1086;&#1076; &#1080; &#1090;&#1086;, &#1095;&#1090;&#1086; &#1080;&#1079;&#1084;&#1077;&#1088;&#1080;&#1090;&#1100; &#1085;&#1077; &#1091;&#1076;&#1072;&#1083;&#1086;&#1089;&#1100;, &#1086;&#1087;&#1080;&#1089;&#1072;&#1085;&#1099; &#1074; &#1076;&#1086;&#1082;&#1091;&#1084;&#1077;&#1085;&#1090;&#1077; CASE_TENDERSRB.</p>
-<p><strong>&#1044;&#1083;&#1103; &#1082;&#1086;&#1075;&#1086;.</strong> &#1044;&#1083;&#1103; &#1086;&#1076;&#1085;&#1086;&#1075;&#1086; &#1095;&#1077;&#1083;&#1086;&#1074;&#1077;&#1082;&#1072; &#1080;&#1083;&#1080; &#1085;&#1077;&#1073;&#1086;&#1083;&#1100;&#1096;&#1086;&#1081; &#1082;&#1086;&#1084;&#1072;&#1085;&#1076;&#1099;. &#1069;&#1090;&#1086; &#1085;&#1077; &#1087;&#1083;&#1072;&#1090;&#1092;&#1086;&#1088;&#1084;&#1072; &#1080; &#1085;&#1077; &#1087;&#1083;&#1072;&#1085;&#1080;&#1088;&#1086;&#1074;&#1097;&#1080;&#1082;. &#1054;&#1090;&#1082;&#1088;&#1099;&#1090;&#1072;&#1103; &#1095;&#1072;&#1089;&#1090;&#1100; &#1073;&#1077;&#1089;&#1087;&#1083;&#1072;&#1090;&#1085;&#1072; (MIT), &#1089;&#1090;&#1088;&#1072;&#1085;&#1080;&#1094;&#1072; Pro &#1086;&#1087;&#1080;&#1089;&#1099;&#1074;&#1072;&#1077;&#1090; &#1087;&#1083;&#1072;&#1090;&#1085;&#1086;&#1077; &#1088;&#1072;&#1089;&#1096;&#1080;&#1088;&#1077;&#1085;&#1080;&#1077;.</p>
+<p><strong>Что это.</strong> Набор инструментов и правил для работы с ИИ-агентом, который пишет код: координатор ставит задачу безголовому воркеру и не верит его отчёту, пока сам не перепроверил. Воркер работает в своей ветке под хуками и обязан вернуть запушенную ветку и черновик PR; одобренные PR проходят один общий gate, так что main всегда равен протестированному дереву.</p>
+<p><strong>Цифры.</strong> 1 200+ PR воркеров смержено с 8 мая 2026 по 7 декабря 2026 (счётчик округлён вниз); медиана от открытия до мёржа 1,2 часа на замере 26 ноября 2026. Метод и то, что измерить не удалось, описаны в документе CASE_TENDERSRB.</p>
+<p><strong>Для кого.</strong> Для одного человека или небольшой команды. Это не платформа и не планировщик. Открытая часть бесплатна (MIT), страница Pro описывает платное расширение.</p>
 </div>
 <script src="assets/map.js" defer></script>
 </main>

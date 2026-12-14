@@ -173,11 +173,14 @@ def test_live_launch_leaves_worktree_clean(tmp_path):
         stop_pid_from(r.stdout)
 
 
-def test_live_launch_fails_when_process_is_silent(tmp_path):
-    # A live process with an empty log after LIVENESS_WAIT is not a working run.
+def test_live_launch_ok_when_process_is_silent(tmp_path):
+    # A live process with an empty log is a normal run: claude -p --verbose in text
+    # mode writes its log at the end. The launcher must not call it failed.
     repo, wts, fake_bin = live_sandbox(tmp_path)
     r = launch_live(tmp_path, repo, wts, fake_bin, FAKE_SILENT="1")
     try:
-        assert r.returncode == 1 and "FAIL" in r.stdout, r.stdout + r.stderr
+        assert r.returncode == 0, r.stdout + r.stderr
+        assert "\nOK pid=" in "\n" + r.stdout, r.stdout
+        assert "written at the end" in r.stdout, r.stdout
     finally:
         stop_pid_from(r.stdout)

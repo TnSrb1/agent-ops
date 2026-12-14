@@ -35,9 +35,14 @@ What cannot be measured is printed as `?`, never guessed.
 
 Re-reading a long context is the most expensive line in the whole loop: one coordinator window
 cost several times what a worker run cost. A stop hook computes how full the context is and,
-above a threshold, blocks the end of the turn with a reminder to write the handover. It fires
-at most once every fifteen minutes per session, so it never becomes noise that people switch
-off.
+above a threshold, blocks the end of the turn with a reminder to write the handover. The constants, as used by the reference script (the script itself is in the operator's setup, not
+in this kit):
+
+- the reminder fires only when the context is at or above `CTX_LIMIT` percent (default **72**);
+- it fires again only after the context has grown by **at least 5 percentage points** since the
+  last reminder in the same session;
+- after a reminder it stays silent for **15 minutes** (`CTX_DEBOUNCE`, default 900 seconds), so it
+  never becomes noise that people switch off.
 
 The window size is measured, not assumed: the first version took a constant from someone else's
 README and reported "context 125%" on a healthy session.
@@ -59,6 +64,13 @@ moves the base under a running gate, and the train rebuilds. The handover then g
 file outside the repository; the start hook reads it if it is newer than the copy in the
 repository. When the queue is empty, it is moved into the repository in one commit and the file
 is deleted.
+
+The handover between sessions. Described, not shipped: the session-start hook, the context guard and the live handover file; `hooks/` holds only the guard and the stop gate.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/handover-dark.svg">
+  <img alt="Handover: session start facts, work, context guard at 72 percent, live handover file, move into the repository when the queue is empty" src="../assets/handover.svg">
+</picture>
 
 ## Corrections are made out loud
 

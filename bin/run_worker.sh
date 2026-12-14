@@ -9,8 +9,10 @@
 #      branch if it already exists on the remote);
 #   3. commits and pushes the brief into the branch, so the run can be resumed;
 #   4. starts `claude -p` detached (setsid) with ANTHROPIC_API_KEY unset;
-#   5. after LIVENESS_WAIT seconds checks the process is alive, its log is non-empty,
-#      and the log does not report a usage limit. The log goes next to the worktree.
+#   5. once, after LIVENESS_WAIT seconds, checks that the process is alive and that the
+#      log does not report a usage limit. An empty log is fine: a live `claude -p
+#      --verbose` in text mode writes its log at the end of the run. A limit that
+#      starts later is not seen. The log goes next to the worktree.
 #
 # What it does NOT do: decide whether the run is worth paying for, or pick the model for
 # you. Anything other than the cheap default model needs ALLOW_EXPENSIVE=1, so spend is
@@ -96,11 +98,13 @@ log="$wt_root/run_${slug}_$ts.log"
         > "$log" 2>&1 < /dev/null &
 )
 
-# Liveness is two measurements, both taken after LIVENESS_WAIT seconds:
+# One check, after LIVENESS_WAIT seconds:
 #   1. a process whose cwd is the worktree is alive (a grep for a substring would match
 #      its own command line, so the cwd is what identifies the run);
-#   2. the log is non-empty. The log starts empty at launch, so "grew since launch" and
-#      "non-empty" are the same check; a silent live process is not a working run.
+#   2. the log does not report a usage limit.
+# An empty log is NOT a failure: a live `claude -p --verbose` in text mode keeps its log
+# empty until the end of the run (measured: 0 bytes at 1002 s), so calling that a failed
+# launch would name a healthy paid run broken. Process gone or a limit in the log is.
 sleep "$wait_s"
 pid=""
 for p in $(pgrep -f '^claude -p' || true); do
@@ -111,12 +115,10 @@ if [ -z "$pid" ]; then
     tail -5 "$log"
     exit 1
 fi
-if [ ! -s "$log" ]; then
-    echo "FAIL: worker pid=$pid is alive but its log is empty after ${wait_s}s, see $log"
-    exit 1
-fi
 if grep -qi "hit your" "$log"; then
     echo "FAIL: usage limit reached, see $log"
     exit 1
 fi
-echo "OK pid=$pid model=$model worktree=$wt log=$log"
+note=""
+[ -s "$log" ] || note=" (log is empty: it is written at the end of the run)"
+echo "OK pid=$pid model=$model worktree=$wt log=$log$note"

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 392" width="1104" height="392" role="img" aria-labelledby="gate-ticket-dark-title gate-ticket-dark-desc">
+<title id="gate-ticket-dark-title">The gate queue: tickets, first alive, flock</title>
+<desc id="gate-ticket-dark-desc">A waiting gate writes a ticket named by time and pid, the first live ticket takes the flock, and a trap releases it. A killed waiter is swept by a liveness check, and a gate whose owner is dead leaves the queue instead of holding it.</desc>
+<defs><marker id="gate-ticket-dark-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#cbd5e1"/></marker><marker id="gate-ticket-dark-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e0a040"/></marker></defs>
+<rect width="1104" height="392" fill="#0f172a"/>
+<text x="32" y="44" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#f1f5f9">The gate queue: who goes next, and what breaks it</text>
+<path d="M208 126 L248 126" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#gate-ticket-dark-ah)"/>
+<path d="M424 126 L464 126" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#gate-ticket-dark-ah)"/>
+<path d="M640 126 L680 126" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#gate-ticket-dark-ah)"/>
+<path d="M856 126 L896 126" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#gate-ticket-dark-ah)"/>
+<path d="M292 276 L292 168" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#gate-ticket-dark-ah)"/>
+<path d="M492 276 L492 232 Q492 224 484 224 L388 224 Q380 224 380 216 L380 168" fill="none" stroke="#e0a040" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#gate-ticket-dark-aa)"/>
+<rect x="192" y="224" width="92" height="16" fill="#0f172a"/>
+<text x="284" y="236" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1" text-anchor="end">/proc: not alive</text>
+<rect x="404" y="204" width="64" height="16" fill="#0f172a"/>
+<text x="436" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1" text-anchor="middle">owner dead</text>
+<rect x="32" y="84" width="176" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">1 · Ticket</text>
+<text x="48" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">file &lt;epoch_ns&gt;-&lt;pid&gt;</text>
+<text x="48" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">made before the first try</text>
+<rect x="248" y="84" width="176" height="84" rx="6" fill="#172a49" stroke="#e0a040" stroke-width="1.25"/>
+<text x="264" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">2 · First alive?</text>
+<text x="264" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">oldest live ticket goes;</text>
+<text x="264" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">ticket pid and owner pid</text>
+<rect x="464" y="84" width="176" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="480" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">3 · flock, fd 9</text>
+<text x="480" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">one holder at a time;</text>
+<text x="480" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">ticket dropped here</text>
+<rect x="680" y="84" width="176" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="696" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">4 · Heavy gate runs</text>
+<text x="696" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">pytest, throwaway DB,</text>
+<text x="696" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">memory-aware workers</text>
+<rect x="896" y="84" width="176" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="912" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">5 · Release</text>
+<text x="912" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">trap on EXIT, INT, TERM;</text>
+<text x="912" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">the OS drops the lock</text>
+<rect x="204" y="276" width="176" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="220" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">SIGKILL while waiting</text>
+<text x="220" y="324" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">no trap runs; the next</text>
+<text x="220" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">waiter sweeps the ticket</text>
+<rect x="404" y="276" width="176" height="84" rx="6" fill="#172a49" stroke="#e0a040" stroke-width="1.25"/>
+<text x="420" y="304" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Orphan, owner gone</text>
+<text x="420" y="324" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">no live owner: the ticket</text>
+<text x="420" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">is dropped, gate exits 1</text>
+<text x="656" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">The ticket stores the gate pid and its owner pid.</text>
+<text x="656" y="320" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">A dead pid or a dead owner is swept on the fly.</text>
+<text x="656" y="340" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">A gate with no live owner exits at once, unqueued.</text>
+<text x="656" y="360" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">The order inside the queue is by arrival time.</text>
+</svg>

@@ -44,7 +44,7 @@ there is no orchestration service to run.
 One command starts one run. It validates the brief (not empty, points at the preamble),
 refuses a non-default model unless `ALLOW_EXPENSIVE=1` is set, creates the worktree, commits
 and pushes the brief into the branch, starts `claude -p` detached with `ANTHROPIC_API_KEY`
-unset, and then checks liveness. `DRY=1` runs only the validation. It replaces a list of
+unset, and then checks once that the process is alive and the log reports no usage limit. `DRY=1` runs only the validation. It replaces a list of
 manual rules with a script that cannot forget them.
 
 ### `hooks/guard_bash.py` - the PreToolUse guard
@@ -153,7 +153,25 @@ those two assumptions.
 usage limits end runs without warning. The state of a run therefore lives in the branch (code,
 the evidence document, a small machine-readable state file), never in the conversation.
 
-**What is deliberately absent.** No scheduler of runs, no database of runs, no automatic restart.
-A supervisor that launches paid workers by itself breaks the spend invariant, so launching stays
-a human-approved command. The merge train's dispatcher is the one daemon in the loop, and it
-only merges what the coordinator approved at a named commit; it never starts a paid run.
+**What is shipped.** A worker starts from `bin/run_worker.sh`, typed by a human or called by the
+run queue. Any model other than the cheap default needs `ALLOW_EXPENSIVE=1`. The launcher checks
+once, after `LIVENESS_WAIT` (60 s): it exits with an error if the process is gone or the log
+reports a usage limit. A live process with an empty log is a healthy start (a live
+`claude -p --verbose` writes its log at the end of the run), so the launcher exits 0 and says so.
+A limit that arrives later is not seen.
+
+**The run queue.** `bin/run_queue.py` and `bin/dispatcher.sh` start only rows that a human added
+with `--approved` (who agreed, where). The claim of a row and the pause check happen under one
+lock, so a `drop` or `pause` made while the queue asks the forge cancels the start. Only the cheap
+model is accepted unless the owner lists others in `AGENT_OPS_MODELS`. If the launcher fails or
+times out but a worker process is alive in the worktree, the row is `launched`, not `failed`. A
+usage limit, a launcher that finds no worker process, or a timeout pauses the whole queue until
+someone runs `run_queue.py resume`: a process the queue cannot see would not count against the slot
+limit. A failed row stays failed: there is no retry, because a retry is a second payment.
+
+**What is deliberately absent.** No supervisor that decides what to run and no automatic relaunch.
+A supervisor that launches paid workers by itself would break the spend invariant.
+
+**Described, not shipped.** The merge train's dispatcher (one daemon that merges only what the
+coordinator approved at a named commit) is described in `MERGE_TRAIN.md`; its scripts are tied to
+one host and are not in the core.

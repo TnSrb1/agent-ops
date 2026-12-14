@@ -11,6 +11,13 @@ writes a brief, launches a worker, checks the result and merges. The **worker** 
 `claude -p`: headless, one brief per run, its own git worktree, no one to answer a question.
 A human owner holds the decisions that cost money or cannot be undone.
 
+The path of one task, from the owner's word to a watched release. Described, not shipped: the merge train and the roll-out. Shipped: the queue, the dispatcher, the launcher, the two hooks and the release watch.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/contour-dark.svg">
+  <img alt="From an approved queue entry through the dispatcher, worker, draft PR, review, approval on a sha, merge train, deploy and watch" src="../assets/contour.svg">
+</picture>
+
 The reason for the split is not elegance, it is cost and context. The coordinator's session is
 long and carries the history of the project; every action it takes re-reads that history. A
 worker starts cold and reads only the brief, so the same piece of code costs several times

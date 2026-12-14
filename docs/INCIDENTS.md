@@ -5,7 +5,7 @@ was seen), **Cause** (what it really was), **Rule** (what changed), **Check** (w
 catches it without anyone remembering). Entries are anonymised: no product names, no
 addresses, no people. Numbers are the ones recorded at the time.
 
-Entries 1 to 6 and 25 are new in 1.0; 7 to 24 are the list the README carried before; 26 to 31 are new in 1.1.
+Entries 1 to 6 and 25 are new in 1.0; 7 to 24 are the list the README carried before; 26 to 31 are new in 1.1; 32 and 33 are new in 1.2.
 
 ## Roll-out and production
 
@@ -190,13 +190,17 @@ Entries 1 to 6 and 25 are new in 1.0; 7 to 24 are the list the README carried be
 - **Rule / check:** the export step runs `pytest --collect-only` on the snapshot and fails on
   any collection error; a guard that scans a part of the output is a blind spot for the rest.
 
-### 28. A worker that hit its plan limit kept going on pay-per-use
-- **Symptom:** a run reported "limit reached", the next brief started anyway, and the
-  usage went to a pay-per-use path instead of the flat plan.
-- **Cause:** the launcher fell back to the metered path when the subscription refused the
-  call, and nothing marked that as a different, paid mode.
-- **Rule / check:** a limit message stops the queue; continuing on a metered path needs the
-  owner's word, and the launcher refuses to start with an API key in its environment.
+### 28. A worker kept running past its plan limit on paid extra usage
+- **Symptom:** runs went on after the plan's limit without any error, and the usage was billed
+  as paid extra usage instead of coming out of the flat plan. The "limit reached" message
+  appeared only after that paid usage was used up too.
+- **Cause:** the account allowed paid usage beyond the plan, and nothing in the launcher or the
+  queue could see that setting. A run that is allowed to continue does not fail, so a check
+  for an error had nothing to catch.
+- **Rule / check:** the launcher unsets `ANTHROPIC_API_KEY`, so a run never bills an API key,
+  and it reports a plan-limit message found in the log at launch as a failure. It reads the log
+  once and does not watch the run after that. Whether paid extra usage is on is checked by a
+  person in the account settings, because the kit cannot see it. See `docs/COST_AND_SPEND.md`.
 
 ### 29. The anonymiser missed the second name and the feminine forms
 - **Symptom:** a published text had the owner's name removed in one sentence and present, in
@@ -221,3 +225,30 @@ Entries 1 to 6 and 25 are new in 1.0; 7 to 24 are the list the README carried be
   held a lock that the probe's query waited on.
 - **Rule / check:** a probe that times out is "unreadable" and is skipped, never counted as a
   failure; an operation known to be long announces itself and the watch waits for its marker.
+
+## Queues (1.2)
+
+### 32. Orphaned gates held the lock queue ahead of the merge train
+- **Symptom:** after a coordinator session was restarted, the merge train's gate waited behind
+  two gates whose results nobody would read.
+- **Cause:** the old session's gates were still queued on the FIFO lock. A ticket counts as
+  alive while its process exists, and these processes had outlived the session that asked for
+  them.
+- **Rule:** judge a ticket by whether someone still waits for the result, and let the train's
+  gate go first. Since this incident the operator's lock stores the owner's pid in the ticket,
+  and a gate whose owner is dead leaves the queue; whether the train goes first is not shown here.
+- **Check:** by hand for now: after a session restart, list the lock queue. An orphan is
+  stopped by process id, only after checking that its command is the gate, its working
+  directory is the expected worktree and its parent is pid 1.
+
+### 33. Seventeen waiters on one lock became a queue by accident
+- **Symptom:** seventeen launcher processes waited on one `flock`. An urgent brief waited
+  behind background ones.
+- **Cause:** each queued run was its own waiting process. In our test they started strictly in
+  order of arrival; the only way to change the order was to kill processes, and there was no
+  list to read.
+- **Rule / check:** one dispatcher (`bin/dispatcher.sh`) chooses the next brief by priority
+  and arrival, from a file that a person can read and edit with commands (add, reorder, drop,
+  pause), with `bin/run_queue.py`. When moving to it, the old waiters are removed one by one by
+  process id; parents of chains first, so that a chain does not start the next brief behind the
+  dispatcher's back. The queue's states are in `docs/TASK_LIFECYCLE.md`.

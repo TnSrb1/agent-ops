@@ -5,7 +5,10 @@ coordinator, two or three headless workers, their quick checks, the full gate of
 and its throwaway database. This document lists what keeps such a machine alive. Each rule
 came from a day when it was not.
 
-## One heavy gate at a time, in order of arrival
+## One heavy gate at a time, in order of arrival (described, not shipped)
+
+The core has no gate lock: the gate is the operator's command, run on the operator's host. The
+rule below is the design the operator's host uses.
 
 The full gate runs the test suite in parallel processes against a throwaway database. Three or
 four gates at once took the machine down completely.
@@ -14,7 +17,9 @@ So the heavy part of the gate takes a lock. A plain `flock -w` is not a queue: w
 to ask at the moment of release wins, and a gate once waited about four hours while newer ones
 overtook it. The lock is now a **FIFO of tickets**: each waiting gate writes a ticket named
 `<epoch_ns>-<pid>` into a queue directory; the turn belongs to the owner of the oldest ticket
-whose process is still alive, and dead tickets are removed on the fly. `flock` still provides
+whose process is still alive, and dead tickets are removed on the fly. The ticket also stores
+the pid of whoever waits for the result; if that owner is gone, the ticket is dropped and the
+gate exits at once instead of holding the queue. `flock` still provides
 mutual exclusion; the tickets only decide the order.
 
 Two consequences:
@@ -28,13 +33,22 @@ Two consequences:
 The number of parallel test processes is chosen from free memory at start
 (`min(3, (MemAvailable - 1.5 GB) / 0.7 GB)`), not fixed.
 
+The queue that lets one heavy gate run at a time on a shared host. Described, not shipped: the gate lock and its tickets.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/gate-ticket-dark.svg">
+  <img alt="The gate queue: a ticket per waiting gate, the first live ticket takes the flock, a killed waiter is swept, a gate whose owner is dead leaves the queue" src="../assets/gate-ticket.svg">
+</picture>
+
 ## A slot limit for workers
 
-The launcher waits for a free slot before it starts a run: at most two worker runs at a time
-since the machine was last resized. A worker's quick check takes no gate lock, so it can run
-beside the train's gate.
+The run queue (`bin/dispatcher.sh`) starts a run only while fewer than `AGENT_OPS_MAX_SLOTS`
+worker processes of the current account are alive (default 2, the limit the operator's host uses
+since the machine was last resized). The launcher itself does not count slots: a run started by
+hand with `bin/run_worker.sh` bypasses the limit. A worker's quick check takes no gate lock, so it
+can run beside the train's gate.
 
-## A janitor for orphans
+## A janitor for orphans (described, not shipped)
 
 A killed run does not kill what it started. Preview servers for screenshots, local HTTP servers
 and throwaway databases outlived their runs and ate the memory. A janitor in cron removes:
