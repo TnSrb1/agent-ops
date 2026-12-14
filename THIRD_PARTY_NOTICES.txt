@@ -1,0 +1,68 @@
+Third-party notices for the live terminal (try.html)
+=====================================================
+
+Everything under site/vendor is third-party software, shipped unmodified and pinned by
+vendor/SHA256SUMS (the sanitization check fails if a file differs or an unlisted file appears).
+Each package keeps its own licence; the full texts are in the files named below and in the
+packages themselves.
+
+1. unkernel 0.2.0-261128-df6d726  (npm package "unkernel")
+   Files: vendor/unkernel/web.mjs, vendor/unkernel/_chunks/core.mjs, vendor/unkernel/unkernel.wasm
+   Licence: the JavaScript SDK is MIT (vendor/unkernel/LICENSE-MIT); the kernel bundle
+   unkernel.wasm is GPL-2.0-only (vendor/unkernel/LICENSE), as the package declares
+   "MIT AND GPL-2.0-only". unkernel.wasm contains Linux 7.3 (GPL-2.0) and BusyBox 1.37.0
+   (GPL-2.0); vendor/unkernel/THIRD-PARTY.md lists everything else in the package.
+   Source: github.com/pithings/unkernel, the tag of this version; Linux from kernel.org.
+   npm integrity: sha512-nr1ci+83I3Fyfgkiem+Qyr3Eu8/ruk7Gw1IQJ+w+aU+ZVRiCIGG/1v5D1M4Keee3wmbTz9QqGNLZx1ZSHhlDOg==
+   Not shipped from the package: virgl.mjs, virgl.wasm, kwvk-naga.wasm and the Node entry
+   (this page uses no guest graphics).
+
+2. Alpine Linux 3.24.4 root image  (vendor/alpine/alpine.erofs)
+   Image alpine-3.24.4-67cbd790ef2e3107, 4046848 bytes, taken from the GitHub release assets
+   of the unkernel version above; sha256 9d6c94d4bede21d514c1648d82a148b9033445de5e9cf2016ac1ba272b8ce961
+   matches that release's distros.json. A distribution image: each package inside keeps its
+   own licence (mostly MIT, GPL-2.0, BSD); sources are in Alpine's aports and the upstream releases.
+
+3. Alpine packages for aarch64, release 3.24 (vendor/apk/*.apk)
+   Downloaded from the Alpine main repository and installed in the guest with
+   "apk add --allow-untrusted --no-network"; sha256 of each file is in vendor/SHA256SUMS.
+   Package and licence as recorded in each package's .PKGINFO:
+
+   - brotli-libs-1.2.1-r0: MIT
+   - c-ares-1.34.9-r0: MIT
+   - git-2.54.1-r0: GPL-2.0-only
+   - git-init-template-2.54.1-r0: GPL-2.0-only
+   - libbz2-1.0.8-r6: bzip2-1.0.6
+   - libcurl-8.23.0-r0: curl
+   - libexpat-2.11.0-r0: MIT
+   - libffi-3.8.2-r0: MIT
+   - libgcc-15.2.0-r5: GPL-2.0-or-later AND LGPL-2.1-or-later
+   - libidn2-2.3.8-r0: GPL-2.0-or-later OR LGPL-3.0-or-later
+   - libncursesw-6.6_p20260516-r0: X11
+   - libpanelw-6.6_p20260516-r0: X11
+   - libpsl-0.21.5-r3: MIT
+   - libstdc++-15.2.0-r5: GPL-2.0-or-later AND LGPL-2.1-or-later
+   - libunistring-1.4.2-r0: GPL-2.0-or-later OR LGPL-3.0-or-later
+   - mpdecimal-4.0.1-r0: BSD-2-Clause
+   - ncurses-terminfo-base-6.6_p20260516-r0: X11
+   - nghttp2-libs-1.70.0-r0: MIT
+   - pcre2-10.49-r0: BSD-3-Clause
+   - pyc-3.14.10-r2: PSF-2.0
+   - python3-3.14.10-r2: PSF-2.0
+   - python3-pyc-3.14.10-r2: PSF-2.0
+   - python3-pycache-pyc0-3.14.10-r2: PSF-2.0
+   - readline-8.3.3-r1: GPL-3.0-or-later
+   - sqlite-libs-3.53.4-r0: blessing
+   - xz-libs-5.8.4-r0: GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
+   - zstd-libs-1.6.0-r1: BSD-3-Clause OR GPL-2.0-or-later
+
+   Python 3.14 (PSF-2.0) and git 2.54 (GPL-2.0-only) are the programs the demo runs.
+   Sources: Alpine aports (gitlab.alpinelinux.org/alpine/aports), tag v3.24.4, and the upstream
+   tarballs named in each APKBUILD.
+
+4. xterm.js 6.0.0 and xterm.js addon-fit 0.11.0  (vendor/xterm, vendor/xterm-addon-fit)
+   Licence: MIT; the copyright notices are in vendor/xterm/LICENSE and vendor/xterm-addon-fit/LICENSE.
+   Source: github.com/xtermjs/xterm.js.
+
+Not third-party: the agent-ops scripts mounted into the guest (hooks, bin, demo) are this
+project's own, MIT (see LICENSE).

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it: run the agent-ops guards in a Linux tab</title>
+<meta name="description" content="A real Linux kernel in WebAssembly boots in this tab. Run the agent-ops guard, stop gate and statistics scripts yourself; nothing leaves your browser.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tnsrb1.github.io/agent-ops/try.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try it: run the agent-ops guards in a Linux tab">
+<meta property="og:description" content="A real Linux kernel in WebAssembly boots in this tab. Run the agent-ops guard, stop gate and statistics scripts yourself; nothing leaves your browser.">
+<meta property="og:url" content="https://tnsrb1.github.io/agent-ops/try.html">
+<meta property="og:image" content="https://tnsrb1.github.io/agent-ops/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="vendor/xterm/xterm.css">
+<link rel="stylesheet" href="assets/try.css">
+<script src="assets/boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+<a class="brand" href="index.html">agent-ops</a>
+<nav aria-label="Main"><a href="index.html">Product</a><a href="map.html">Process map</a><a href="try.html" aria-current="page">Try it</a><a href="pro.html">Pro</a><a href="https://github.com/TnSrb1/agent-ops">GitHub</a></nav></div></header>
+<main id="main">
+<h1>Try it: run the guards yourself</h1>
+<p class="lede">A real Linux kernel, compiled to WebAssembly, boots inside this tab. It gets the open-core scripts of agent-ops (read-only) and a small throwaway git repository. Click a command and watch the guard refuse. No server is involved.</p>
+<div id="try-gate">
+<p class="muted" id="try-req">Needs a browser with JSPI: Chrome or Edge 137+, Firefox 153+, Safari 27+. The first start downloads about <span id="try-mb">37</span> MB from this site, only after you press Start. Later visits use the browser cache.</p>
+<div class="btns"><button class="btn" id="try-start" type="button">Start</button><button class="btn alt" id="try-stop" type="button" hidden>Power off</button></div>
+<p id="try-status" role="status" aria-live="polite"></p>
+<progress id="try-bar" max="100" value="0" hidden aria-label="Loading"></progress>
+<p id="try-nosupport" class="try-warn" hidden><strong>This browser cannot run the terminal.</strong> <span id="try-why"></span> The recorded session below shows the same commands and their real output.</p>
+</div>
+<div id="try-lab" hidden>
+<h2 id="try-cmds">Commands to click</h2>
+<p class="muted">A click types the command and runs it. The demo repository is <code>/work/demo</code>: three commits, the last one breaks a test. The scripts are in <code>/mnt/ao</code>.</p>
+<ul class="try-list">
+<li><button class="btn alt" type="button" data-cmd="echo '{&quot;tool_input&quot;:{&quot;command&quot;:&quot;git push --force origin main&quot;}}' | python3 /mnt/ao/hooks/guard_bash.py; echo &quot;exit=$?&quot;">1. A force-push to main</button> <span><code>guard_bash.py</code> refuses it and exits with 2.</span></li>
+<li><button class="btn alt" type="button" data-cmd="echo '{&quot;tool_input&quot;:{&quot;command&quot;:&quot;rm -rf /srv/data&quot;}}' | AGENT_OPS_EXTRA_DENY='[[&quot;\\brm\\s+-rf\\b&quot;,&quot;recursive delete needs a human&quot;]]' python3 /mnt/ao/hooks/guard_bash.py; echo &quot;exit=$?&quot;">2. An rm -rf, with your own rule</button> <span>There is no built-in rule for it. <code>AGENT_OPS_EXTRA_DENY</code> adds one.</span></li>
+<li><button class="btn alt" type="button" data-cmd="echo '{&quot;tool_input&quot;:{&quot;command&quot;:&quot;git status&quot;}}' | python3 /mnt/ao/hooks/guard_bash.py; echo &quot;exit=$?&quot;">3. An ordinary command</button> <span>It passes: no output, exit 0.</span></li>
+<li><button class="btn alt" type="button" data-cmd="cd /work/demo &amp;&amp; git switch -q worker/demo &amp;&amp; git log --oneline &amp;&amp; echo '{&quot;cwd&quot;:&quot;.&quot;,&quot;session_id&quot;:&quot;demo&quot;}' | AGENT_OPS_GATE_CMD='python3 -m unittest -q' AGENT_OPS_STATE_DIR=$(mktemp -d) python3 /mnt/ao/hooks/stop_gate.py">4. Finish with a red test</button> <span><code>stop_gate.py</code> will not let the run end: the gate fails on the last commit.</span></li>
+<li><button class="btn alt" type="button" data-cmd="cd /work/demo &amp;&amp; git switch -q -C worker/green worker/demo~1 &amp;&amp; echo '{&quot;cwd&quot;:&quot;.&quot;,&quot;session_id&quot;:&quot;demo2&quot;}' | AGENT_OPS_GATE_CMD='python3 -m unittest -q' AGENT_OPS_STATE_DIR=$(mktemp -d) python3 /mnt/ao/hooks/stop_gate.py">5. Green tests, nothing pushed</button> <span>The gate passes. The next check stops the run: the commit is not on the remote.</span></li>
+<li><button class="btn alt" type="button" data-cmd="python3 /mnt/ao/bin/pr_stats.py /mnt/ao/demo/prs.json --prefix worker/">6. Numbers from a PR stream</button> <span><code>pr_stats.py</code> on 40 synthetic PRs.</span></li>
+<li><button class="btn alt" type="button" data-cmd="python3 /mnt/ao/bin/wilson.py 1 3 0.2; python3 /mnt/ao/bin/wilson.py 12 30 0.2">7. One failure in three is no alert</button> <span><code>wilson.py</code> alerts on the lower bound of a rate, not on the raw rate.</span></li>
+</ul>
+<h2 id="try-term-h">Terminal</h2>
+<p class="muted">Linux 7.3 on one CPU, Alpine 3.24, Python 3.14 and git from the bundled packages. To leave the terminal with the keyboard, press Esc, then Tab.</p>
+<div id="try-term" role="group" aria-labelledby="try-term-h"></div>
+</div>
+<h2 id="rec-h">Recorded session</h2>
+<details id="try-rec"><summary>The same commands, recorded from a real run of this page</summary>
+<pre id="try-rec-pre" tabindex="0">$ echo '{"tool_input":{"command":"git push --force origin main"}}' | python3 /mnt/ao/hooks/guard_bash.py; echo "exit=$?"
+BLOCKED by worker guard: pushing to a protected branch is forbidden; push your own branch.
+exit=2
+
+$ echo '{"tool_input":{"command":"rm -rf /srv/data"}}' | AGENT_OPS_EXTRA_DENY='[["\\brm\\s+-rf\\b","recursive delete needs a human"]]' python3 /mnt/ao/hooks/guard_bash.py; echo "exit=$?"
+BLOCKED by worker guard: recursive delete needs a human.
+exit=2
+
+$ echo '{"tool_input":{"command":"git status"}}' | python3 /mnt/ao/hooks/guard_bash.py; echo "exit=$?"
+exit=0
+
+$ cd /work/demo &amp;&amp; git switch -q worker/demo &amp;&amp; git log --oneline &amp;&amp; echo '{"cwd":".","session_id":"demo"}' | AGENT_OPS_GATE_CMD='python3 -m unittest -q' AGENT_OPS_STATE_DIR=$(mktemp -d) python3 /mnt/ao/hooks/stop_gate.py
+f816522 (HEAD -&gt; worker/demo) speed up div with integer division
+eaccc80 add calc.div with a test
+3895113 add calc.add with a test
+{"decision": "block", "reason": "Worker stop gate (1/3): gate FAILED on f816522. Tail:\n======================================================================\nFAIL: test_div (test_calc.CalcTest.test_div)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/demo/test_calc.py\", line 11, in test_div\n    self.assertEqual(calc.div(7, 2), 3.5)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 3 != 3.5\n\n----------------------------------------------------------------------\nRan 2 tests in 0.034s\n\nFAILED (failures=1)\n\nFix and commit. If the task is blocked, still commit a report stating why, push, and open a draft PR."}
+
+$ cd /work/demo &amp;&amp; git switch -q -C worker/green worker/demo~1 &amp;&amp; echo '{"cwd":".","session_id":"demo2"}' | AGENT_OPS_GATE_CMD='python3 -m unittest -q' AGENT_OPS_STATE_DIR=$(mktemp -d) python3 /mnt/ao/hooks/stop_gate.py
+{"decision": "block", "reason": "Worker stop gate (1/3): HEAD eaccc80 is not pushed: git push -u origin worker/green. If the task is blocked, still commit a report stating why, push, and open a draft PR."}
+
+$ python3 /mnt/ao/bin/pr_stats.py /mnt/ao/demo/prs.json --prefix worker/
+{
+  "prefix": "worker/",
+  "total": 35,
+  "merged": 28,
+  "closed_unmerged": 4,
+  "open": 3,
+  "first_merge": "2026-01-01",
+  "last_merge": "2026-01-13",
+  "span_days": 13,
+  "merged_per_day": 2.2,
+  "open_to_merge_hours_median": 14.5,
+  "open_to_merge_hours_p90": 29.0,
+  "merged_within_24h_share": 0.786
+}
+
+$ python3 /mnt/ao/bin/wilson.py 1 3 0.2; python3 /mnt/ao/bin/wilson.py 12 30 0.2
+rate 1/3 lower bound 0.0615 threshold 0.2: ok
+rate 12/30 lower bound 0.2459 threshold 0.2: ALERT
+</pre>
+</details>
+<h2>What is loaded, and from where</h2>
+<p>Everything comes from this site: the kernel and its JavaScript (unkernel), the Alpine image, the Python and git packages, and the terminal widget (xterm.js). The page makes no request to any other address, sets no cookie and keeps nothing after you close the tab. Licences and pinned versions: <a href="THIRD_PARTY_NOTICES.txt">third-party notices</a>. The scripts you run are the ones in <a href="https://github.com/TnSrb1/agent-ops">the repository</a>.</p>
+<p>The guard is a regular expression over the command text, not a sandbox: it stops the honest mistake. The guest has no network, and nothing you type can reach this site or the repository.</p>
+<script src="assets/try.js" type="module"></script>
+</main>
+<footer><div class="in">
+<p>agent-ops is MIT-licensed open source: <a href="https://github.com/TnSrb1/agent-ops">github.com/TnSrb1/agent-ops</a>. It is not affiliated with Anthropic. It was built for, and is used daily on, <a href="https://nab.rs/">nab.rs</a>, a public tender service. This site sets no cookies, loads nothing from other domains and works offline from a saved copy.</p>
+</div></footer>
+</body>
+</html>

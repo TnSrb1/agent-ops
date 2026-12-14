@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 424" width="1104" height="424" role="img" aria-labelledby="handover-dark-title handover-dark-desc">
+<title id="handover-dark-title">Handover between sessions</title>
+<desc id="handover-dark-desc">A session starts from gathered facts, works, and is stopped by a context guard at 72 percent. The handover goes to a live file outside the repository and moves into the repository when the queue is empty, then the next chat starts from it.</desc>
+<defs><marker id="handover-dark-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#cbd5e1"/></marker><marker id="handover-dark-aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e0a040"/></marker></defs>
+<rect width="1104" height="424" fill="#0f172a"/>
+<text x="32" y="44" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#f1f5f9">Handover: facts out before the context runs out</text>
+<path d="M256 126 L296 126" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#handover-dark-ah)"/>
+<path d="M520 126 L560 126" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#handover-dark-ah)"/>
+<path d="M784 126 L824 126" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#handover-dark-ah)"/>
+<path d="M936 168 L936 252" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#handover-dark-ah)"/>
+<path d="M824 294 L784 294" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#handover-dark-ah)"/>
+<path d="M560 294 L520 294" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#handover-dark-ah)"/>
+<path d="M296 294 L152 294 Q144 294 144 286 L144 168" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#handover-dark-ah)"/>
+<rect x="786" y="274" width="28" height="16" fill="#0f172a"/>
+<text x="800" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1" text-anchor="middle">yes</text>
+<rect x="32" y="84" width="224" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="48" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">1 · session_start</text>
+<text x="48" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">a hook gathers facts:</text>
+<text x="48" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">versions, prod, PRs, queue</text>
+<rect x="296" y="84" width="224" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="312" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">2 · Work</text>
+<text x="312" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">every claim re-checked</text>
+<text x="312" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">against code or prod</text>
+<rect x="560" y="84" width="224" height="84" rx="6" fill="#172a49" stroke="#e0a040" stroke-width="1.25"/>
+<text x="576" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">3 · context_guard</text>
+<text x="576" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">blocks the stop at 72%,</text>
+<text x="576" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">again every +5 points</text>
+<rect x="824" y="84" width="224" height="84" rx="6" fill="#172a49" stroke="#e0a040" stroke-width="1.25"/>
+<text x="840" y="112" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">4 · HANDOVER_LIVE</text>
+<text x="840" y="132" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">facts and pointers,</text>
+<text x="840" y="148" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">written outside the repo</text>
+<rect x="824" y="252" width="224" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="840" y="280" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">5 · Queue empty?</text>
+<text x="840" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">the work queue is empty;</text>
+<text x="840" y="316" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">if not, keep the live file</text>
+<rect x="560" y="252" width="224" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="576" y="280" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">6 · Move into repo</text>
+<text x="576" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">the live file becomes the</text>
+<text x="576" y="316" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">brief inside the repository</text>
+<rect x="296" y="252" width="224" height="84" rx="6" fill="#172a49" stroke="#cbd5e1" stroke-width="1"/>
+<text x="312" y="280" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">7 · New chat</text>
+<text x="312" y="300" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">reads section 0 first</text>
+<text x="312" y="316" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">as a hypothesis</text>
+<text x="32" y="396" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">While the queue is busy the handover stays in the live file, so it never waits behind a gate.</text>
+</svg>
